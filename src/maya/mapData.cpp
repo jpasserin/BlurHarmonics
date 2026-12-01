@@ -95,7 +95,9 @@ MStatus HarmCacheProxy::readBinary(istream& in, unsigned length) {
 	rc += sizeof(recNum);
     if (in.fail() || recNum == 0) {return MS::kSuccess;}
 
-	int fnum;
+	// The key must have the type writeBinary writes: HarmCacheMap's key (double).
+	// Reading it as an int shifted every following record by 4 bytes and loaded a garbage cache from .mb files
+	HarmCacheMap::key_type fnum;
     double d;
 	Vec3 ws;
 
